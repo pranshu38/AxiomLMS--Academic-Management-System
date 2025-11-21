@@ -1,4 +1,4 @@
-📚 AxiomLMS – Academic Management System
+<img width="1919" height="1078" alt="Screenshot 2025-11-22 030513" src="https://github.com/user-attachments/assets/52d89494-8191-4f97-9226-541cf2806426" />📚 AxiomLMS – Academic Management System
 
 A complete .NET Core MVC academic resource & classroom management platform.
 
@@ -13,13 +13,21 @@ This system allows administrators to manage everything from one dashboard, and s
 
 Admin Login with session authentication
 
-Hide/show modules (Library module currently hidden)
+Hide/show modules (Library module curr<img width="1919" height="1077" alt="Screenshot 2025-11-22 030411" src="https://github.com/user-attachments/assets/531bde31-1974-459c-96b3-b3a0cac90f89" />
+ently hidden)
 
-Dashboard with academic statistics
+Dashboard with acade<img width="1912" height="1079" alt="Screenshot 2025-11-22 030437" src="https://github.com/user-attachments/assets/c3ad2246-84b5-4035-812a-b0cdffcdce7c" />
+mic statistics<img width="1912" height="1072" alt="Screenshot 2025-11-22 030358" src="htt![<img width="1912" height="709" alt="Screenshot 2025-11-22 030725" src="https://github.com/user-attachments/assets/6c7b8d48-55c1-44a3-b8c0-ccc18ab797de" />
+Uploading Screenshot 2025-11-22 030513.png…]()
+<img width="1630" height="905" alt="Screenshot 2025-11-22 030655" src="https://github.com/user-attachments/assets/43e5ffbf-3c8e-4168-bc63-ae8b45849bf1" />
+ps://github.com/user-attachments/assets/1678d4b1-b190-4f38-af65-a15d8f70e8bb" />
+<img width="1911" height="1079" alt="Screenshot 2025-11-22 030454" src="https://github.com/user-attachments/assets/c533c5e7-d85a-414a-bab6-c2f8ec3b50a5" />
+
 
 🏫 Academic Management
 
-Manage Departments
+Manage Departments<img width="1919" height="1074" alt="Screenshot 2025-11-22 030344" src="https://github.com/user-attachments/assets/a2553928-84d8-44cc-baeb-2d84fc9457c2" />
+
 
 Manage Programs
 
@@ -59,64 +67,6 @@ MVC Architecture
 
 Fully dynamic data from database
 
-🗂️ Project Folder Structure
-AxiomLMS/
-│
-├── Controllers/
-│   ├── AdminController.cs
-│   ├── StudentController.cs
-│   └── HomeController.cs
-│
-├── Models/
-│   ├── Department.cs
-│   ├── ProgramModel.cs
-│   ├── Branch.cs
-│   ├── Subject.cs
-│   └── ResourceFile.cs
-│
-├── Data/
-│   ├── AppDbContext.cs
-│
-├── Migrations/
-│   └── (Entity Framework auto-generated files)
-│
-├── Views/
-│   ├── Admin/
-│   │    ├── Hub.cshtml
-│   │    ├── ClassDashboard.cshtml
-│   │    ├── ManageDepartments.cshtml
-│   │    ├── AddDepartment.cshtml
-│   │    ├── EditDepartment.cshtml
-│   │    ├── ManagePrograms.cshtml
-│   │    ├── ManageBranches.cshtml
-│   │    ├── ManageSubjects.cshtml
-│   │    ├── AddResource.cshtml
-│   │    └── ManageResources.cshtml
-│   │
-│   ├── Student/
-│   │    ├── Dashboard.cshtml
-│   │    ├── Subjects.cshtml
-│   │    └── Downloads.cshtml
-│   │
-│   ├── Home/
-│   │    ├── Index.cshtml
-│   │    ├── About.cshtml
-│   │    └── Contact.cshtml
-│   │
-│   └── Shared/
-│        └── _Layout.cshtml
-│
-├── wwwroot/
-│   ├── uploads/
-│   │    └── (uploaded PDFs)
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── appsettings.json
-├── appsettings.Development.json
-├── Program.cs
-└── AxiomLMS.csproj
 
 🛠️ Technologies Used
 Technology	Purpose
@@ -189,10 +139,6 @@ Step 4: Run the Project
 
 Click F5 or Start Debugging.
 
-📸 Screenshots (Add later)
-![Dashboard Screenshot](screenshots/dashboard.png)
-![Manage Subjects](screenshots/manage-subjects.png)
-![Upload Resources](screenshots/upload.png)
 
 🧑‍💻 Developer
 
