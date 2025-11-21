@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Syllabus";
+
+    int deptId = ViewBag.DepartmentId;
+    int programId = ViewBag.ProgramId;
+    int branchId = ViewBag.BranchId;
+    int yearId = ViewBag.YearId;
+    int subjectId = ViewBag.SubjectId;
+    string subjectName = ViewBag.SubjectName;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Syllabus - @subjectName</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-image: url('/img/PRAN.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.20);
+            transition: 0.3s ease;
+        }
+
+            .glass-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 38px rgba(0,0,0,0.25);
+            }
+
+        .download-btn {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            transition: 0.25s ease;
+        }
+
+            .download-btn:hover {
+                filter: brightness(110%);
+                transform: scale(1.05);
+            }
+    </style>
+</head>
+
+<body class="min-h-screen bg-black/40 text-gray-900">
+
+    <div class="min-h-screen bg-black/50 py-20 px-4">
+
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-bold text-white drop-shadow-lg">
+                Syllabus – @subjectName
+            </h1>
+            <p class="text-gray-200 text-lg mt-2">
+                View and download official syllabus documents for your course.
+            </p>
+        </div>
+
+        <!-- Content -->
+        <div class="max-w-3xl mx-auto">
+
+            <div class="glass-card rounded-2xl p-8 flex items-center justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">
+                        Syllabus Documents
+                    </h3>
+                    <p class="text-gray-600">All syllabus files uploaded for this subject.</p>
+                </div>
+
+                <a asp-controller="Student"
+                   asp-action="Downloads"
+                   asp-route-deptId="@deptId"
+                   asp-route-programId="@programId"
+                   asp-route-branchId="@branchId"
+                   asp-route-yearId="@yearId"
+                   asp-route-subjectId="@subjectId"
+                   asp-route-type="Syllabus"
+                   class="download-btn px-6 py-3 rounded-xl shadow-lg font-semibold flex items-center gap-2">
+
+                    <i class="fa-solid fa-download text-white"></i>
+                    View / Download
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

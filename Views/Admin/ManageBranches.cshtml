@@ -1,0 +1,107 @@
+﻿@model IEnumerable<AxiomLMS.Models.Admin.Branch>
+
+@{
+    ViewData["Title"] = "Manage Branches";
+
+    // Convert ViewBag dynamic → strongly typed list
+    var programs = ViewBag.Programs as List<AxiomLMS.Models.Admin.ProgramModel>;
+}
+
+<style>
+    .admin-container {
+        margin-top: 40px;
+    }
+
+    .admin-title {
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .card-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    table {
+        background: white !important;
+    }
+
+    th {
+        background: #f7f7f7 !important;
+        font-weight: 600;
+    }
+
+    .btn-add {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-edit {
+        background: #0275d8;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #d9534f;
+        color: white;
+    }
+</style>
+
+
+<div class="container admin-container">
+
+    <div class="admin-title">MANAGE BRANCHES</div>
+
+    <a asp-action="AddBranch" class="btn btn-add" style="margin-bottom:20px;">
+        + Add Branch
+    </a>
+
+    <div class="card-box">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th style="width:60px;">ID</th>
+                    <th>Branch Name</th>
+                    <th>Program</th>
+                    <th style="width:100px;">Status</th>
+                    <th style="width:180px;">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var b in Model)
+                {
+                    var prog = programs?.FirstOrDefault(x => x.Id == b.ProgramId);
+
+                    <tr>
+                        <td>@b.Id</td>
+                        <td>@b.BranchName</td>
+                        <td>@(prog?.ProgramName ?? "Unknown")</td>
+                        <td>@(b.Status == 1 ? "Active" : "Inactive")</td>
+
+                        <td>
+                            <a asp-action="EditBranch"
+                               asp-route-id="@b.Id"
+                               class="btn btn-edit btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="DeleteBranch"
+                               asp-route-id="@b.Id"
+                               class="btn btn-delete btn-sm"
+                               onclick="return confirm('Delete this branch?');">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</div>

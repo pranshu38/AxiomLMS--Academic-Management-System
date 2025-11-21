@@ -1,0 +1,99 @@
+﻿@model IEnumerable<AxiomLMS.Models.Admin.Subject>
+
+@{
+    ViewData["Title"] = "Manage Subjects";
+
+    // Cast strongly for safe lookup
+    var branches = ViewBag.Branches as List<AxiomLMS.Models.Admin.Branch>;
+}
+
+<style>
+    .admin-container {
+        margin-top: 40px;
+    }
+
+    .admin-title {
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .card-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    th {
+        background: #f7f7f7 !important;
+        font-weight: 600 !important;
+    }
+
+    .btn-add {
+        background: #007bff;
+        color: white;
+    }
+</style>
+
+
+<div class="container admin-container">
+
+    <div class="admin-title">MANAGE SUBJECTS</div>
+
+    <a asp-action="AddSubject" class="btn btn-add" style="margin-bottom:20px;">
+        + Add Subject
+    </a>
+
+    <div class="card-box">
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th style="width:60px;">ID</th>
+                    <th>Subject Name</th>
+                    <th>Branch</th>
+                    <th style="width:100px;">Status</th>
+                    <th style="width:180px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    var branch = branches?.FirstOrDefault(b => b.Id == s.BranchId);
+
+                    <tr>
+                        <td>@s.Id</td>
+
+                        <td>@s.SubjectName</td>
+
+                        <td>@(branch == null ? "Unknown" : branch.BranchName)</td>
+
+                        <td>
+                            @(s.Status == 1 ? "Active" : "Inactive")
+                        </td>
+
+                        <td>
+                            <a asp-action="EditSubject"
+                               asp-route-id="@s.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="DeleteSubject"
+                               asp-route-id="@s.Id"
+                               onclick="return confirm('Delete this subject?');"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

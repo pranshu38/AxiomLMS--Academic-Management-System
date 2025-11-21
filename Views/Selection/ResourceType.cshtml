@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Select Resource Type";
+
+    int deptId = ViewBag.DepartmentId;
+    int programId = ViewBag.ProgramId;
+    int branchId = ViewBag.BranchId;
+    int yearId = ViewBag.YearId;
+    int subjectId = ViewBag.SubjectId;
+
+    string subjectName = ViewBag.SubjectName;
+}
+
+<div class="container fade-in" style="margin-top:40px;">
+    <h2 class="text-center">Select Resource Type</h2>
+    <p class="text-muted text-center">
+        Subject: <strong>@subjectName</strong>
+    </p>
+    <hr />
+
+    <div class="row text-center" style="margin-top:40px;">
+
+        <div class="col-md-2">
+            <a class="btn btn-primary btn-block"
+               asp-controller="Student"
+               asp-action="Downloads"
+               asp-route-deptId="@deptId"
+               asp-route-programId="@programId"
+               asp-route-branchId="@branchId"
+               asp-route-yearId="@yearId"
+               asp-route-subjectId="@subjectId"
+               asp-route-type="Notes">
+                Notes
+            </a>
+        </div>
+
+        <div class="col-md-2">
+            <a class="btn btn-primary btn-block"
+               asp-controller="Student"
+               asp-action="Downloads"
+               asp-route-deptId="@deptId"
+               asp-route-programId="@programId"
+               asp-route-branchId="@branchId"
+               asp-route-yearId="@yearId"
+               asp-route-subjectId="@subjectId"
+               asp-route-type="Books">
+                Books
+            </a>
+        </div>
+
+        <div class="col-md-2">
+            <a class="btn btn-primary btn-block"
+               asp-controller="Student"
+               asp-action="Downloads"
+               asp-route-deptId="@deptId"
+               asp-route-programId="@programId"
+               asp-route-branchId="@branchId"
+               asp-route-yearId="@yearId"
+               asp-route-subjectId="@subjectId"
+               asp-route-type="Quantum">
+                Quantum
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="btn btn-primary btn-block"
+               asp-controller="Student"
+               asp-action="Downloads"
+               asp-route-deptId="@deptId"
+               asp-route-programId="@programId"
+               asp-route-branchId="@branchId"
+               asp-route-yearId="@yearId"
+               asp-route-subjectId="@subjectId"
+               asp-route-type="Papers">
+                Previous Year Papers
+            </a>
+        </div>
+
+        <div class="col-md-2">
+            <a class="btn btn-primary btn-block"
+               asp-controller="Student"
+               asp-action="Downloads"
+               asp-route-deptId="@deptId"
+               asp-route-programId="@programId"
+               asp-route-branchId="@branchId"
+               asp-route-yearId="@yearId"
+               asp-route-subjectId="@subjectId"
+               asp-route-type="Syllabus">
+                Syllabus
+            </a>
+        </div>
+
+    </div>
+</div>

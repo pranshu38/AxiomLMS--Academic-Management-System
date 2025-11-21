@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Library Dashboard";
+}
+
+<style>
+    .section-card {
+        background: #ffffff;
+        border: 1px solid #e3e3e3;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .section-header {
+        font-weight: bold;
+        margin-bottom: 10px;
+        font-size: 18px;
+        color: #444;
+    }
+
+    .info-box {
+        border: 1px solid #ddd;
+        background: #fafafa;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .info-icon {
+        font-size: 42px;
+        margin-bottom: 8px;
+        opacity: 0.8;
+    }
+</style>
+
+<div class="container" style="margin-top:40px;">
+
+    <h3>📚 Library Dashboard</h3>
+    <p class="text-muted">Manage categories, authors, books & issued books</p>
+    <hr />
+
+    <div class="row">
+
+        <!-- Categories -->
+        <div class="col-md-3">
+            <div class="info-box">
+                <div class="info-icon text-primary">
+                    <i class="fa fa-folder-open"></i>
+                </div>
+                <h5>Categories</h5>
+                <p class="text-muted">Manage book categories</p>
+                <a asp-controller="Admin" asp-action="ManageCategories"
+                   class="btn btn-primary btn-sm btn-block">Manage</a>
+            </div>
+        </div>
+
+        <!-- Authors -->
+        <div class="col-md-3">
+            <div class="info-box">
+                <div class="info-icon text-success">
+                    <i class="fa fa-user-pen"></i>
+                </div>
+                <h5>Authors</h5>
+                <p class="text-muted">Add or edit authors</p>
+                <a asp-controller="Admin" asp-action="ManageAuthors"
+                   class="btn btn-success btn-sm btn-block">Manage</a>
+            </div>
+        </div>
+
+        <!-- Books -->
+        <div class="col-md-3">
+            <div class="info-box">
+                <div class="info-icon text-warning">
+                    <i class="fa fa-book"></i>
+                </div>
+                <h5>Books</h5>
+                <p class="text-muted">Manage library books</p>
+                <a asp-controller="Admin" asp-action="ManageBooks"
+                   class="btn btn-warning btn-sm btn-block text-white">Manage</a>
+            </div>
+        </div>
+
+        <!-- Issued Books -->
+        <div class="col-md-3">
+            <div class="info-box">
+                <div class="info-icon text-danger">
+                    <i class="fa fa-arrow-up-from-bracket"></i>
+                </div>
+                <h5>Issued Books</h5>
+                <p class="text-muted">Track issued & returned books</p>
+                <a asp-controller="Admin" asp-action="IssuedBooks"
+                   class="btn btn-danger btn-sm btn-block">View</a>
+            </div>
+</d

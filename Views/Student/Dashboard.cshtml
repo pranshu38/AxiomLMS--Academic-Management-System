@@ -1,0 +1,90 @@
+﻿@using AxiomLMS.Models.Admin
+@model List<IssuedBook>
+
+<div class="container fade-in" style="margin-top:20px;">
+
+    <h2>Welcome, <b>@ViewBag.StudentName</b></h2>
+    <p class="text-muted">Here is your library summary</p>
+
+    <div class="row" style="margin-top:25px;">
+
+        <div class="col-md-4">
+            <div class="pretty-card text-center">
+                <h4>Total Books Available</h4>
+                <h1>@ViewBag.TotalBooks</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="pretty-card text-center">
+                <h4>Books Not Returned</h4>
+                <h1>@ViewBag.NotReturned</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="pretty-card text-center">
+                <h4>Total Books Issued</h4>
+                <h1>@ViewBag.TotalIssued</h1>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="pretty-table" style="margin-top:40px;">
+        <h3>Your Recent Activity</h3>
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted">You have not issued any books yet.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>ISBN</th>
+                        <th>Issued On</th>
+                        <th>Returned On</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Book?.BookName</td>
+                            <td>@item.Book?.ISBNNumber</td>
+
+                            <td>@item.IssueDate.ToString("dd-MMM-yyyy")</td>
+
+                            <td>
+                                @(item.ReturnDate.HasValue
+                                                        ? item.ReturnDate.Value.ToString("dd-MMM-yyyy")
+                                                        : "—")
+                    </td>
+
+                            <td>
+                        @if (item.IsReturned)
+                                {
+                                    <span class="text-success">Returned</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Not Returned</span>
+                                }
+                            </td>
+
+                            <td>
+                                ₹@item.FineInr
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

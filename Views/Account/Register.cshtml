@@ -1,0 +1,183 @@
+﻿@model AxiomLMS.Models.RegisterViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Student Registration";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom LMS – Student Registration</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1f2937;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .image-side {
+            background-image: url('/img/Studentlogin.png');
+            background-size: cover;
+            background-position: center;
+            transition: background-position .4s ease-out;
+        }
+
+            .image-side.dynamic {
+                background-position: calc(50% + var(--mx, 0px)) calc(50% + var(--my, 0px));
+            }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            transition: .3s ease-in-out;
+        }
+
+            .glass-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 40px rgba(59,130,246,0.35);
+            }
+
+        .glass-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+
+            .glass-input:focus {
+                background: rgba(255,255,255,0.2);
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 2px rgba(59,130,246,0.4);
+            }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="w-full h-full grid lg:grid-cols-2">
+
+        <!-- LEFT SIDE: Registration Form -->
+        <div class="flex items-center justify-center p-8 lg:p-16">
+
+            <div class="glass-card p-8 w-full max-w-xl rounded-2xl text-white">
+
+                <div class="text-center mb-10">
+                    <div class="text-4xl font-extrabold text-blue-300">
+                        Register as Student
+                    </div>
+                    <p class="text-blue-200 text-sm mt-2">Create your new student account</p>
+                </div>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="p-3 mb-4 rounded bg-green-700 text-green-100 text-center">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Student ID -->
+                    <div class="mb-5">
+                        <label asp-for="StudentId" class="text-blue-200 mb-1 block"></label>
+                        <input asp-for="StudentId"
+                               class="glass-input w-full p-3 rounded-xl"
+                               placeholder="Enter Student ID" />
+                        <span asp-validation-for="StudentId" class="text-red-400"></span>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="mb-5">
+                        <label asp-for="FullName" class="text-blue-200 mb-1 block"></label>
+                        <input asp-for="FullName"
+                               class="glass-input w-full p-3 rounded-xl"
+                               placeholder="Enter Full Name" />
+                        <span asp-validation-for="FullName" class="text-red-400"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-5">
+                        <label asp-for="EmailId" class="text-blue-200 mb-1 block"></label>
+                        <input asp-for="EmailId"
+                               class="glass-input w-full p-3 rounded-xl"
+                               placeholder="Enter Email ID" />
+                        <span asp-validation-for="EmailId" class="text-red-400"></span>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="mb-5">
+                        <label asp-for="MobileNumber" class="text-blue-200 mb-1 block"></label>
+                        <input asp-for="MobileNumber"
+                               class="glass-input w-full p-3 rounded-xl"
+                               placeholder="Enter Mobile Number" />
+                        <span asp-validation-for="MobileNumber" class="text-red-400"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-5">
+                        <label asp-for="Password" class="text-blue-200 mb-1 block"></label>
+                        <input asp-for="Password"
+                               class="glass-input w-full p-3 rounded-xl"
+                               placeholder="Enter Password" />
+                        <span asp-validation-for="Password" class="text-red-400"></span>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-6">
+                        <label asp-for="ConfirmPassword" class="text-blue-200 mb-1 block"></label>
+                        <input asp-for="ConfirmPassword"
+                               class="glass-input w-full p-3 rounded-xl"
+                               placeholder="Confirm Password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-red-400"></span>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit"
+                            class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-full font-bold transition">
+                        Register
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <p class="text-blue-300 text-sm">
+                            Already have an account?
+                            <a href="/Account/Login" class="text-blue-400 underline">Login here</a>
+                        </p>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE IMAGE -->
+        <div id="img" class="image-side dynamic hidden lg:block"></div>
+
+    </div>
+
+    <!-- Parallax Script -->
+    <script>
+        const img = document.getElementById("img");
+
+        document.addEventListener("mousemove", e => {
+            const x = (window.innerWidth / 2 - e.clientX) * 0.02;
+            const y = (window.innerHeight / 2 - e.clientY) * 0.02;
+            img.style.setProperty('--mx', `${x}px`);
+            img.style.setProperty('--my', `${y}px`);
+        });
+    </script>
+
+</body>
+</html>

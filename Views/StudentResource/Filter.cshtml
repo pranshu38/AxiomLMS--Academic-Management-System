@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "Find Resources";
+
+    var departments = ViewBag.Departments as List<AxiomLMS.Models.Admin.Department>;
+}
+
+<div class="container" style="margin-top:40px;">
+    <h2>Find Study Resources</h2>
+    <hr />
+
+    <form asp-action="Downloads" method="get">
+
+        <!-- Department -->
+        <div class="form-group">
+            <label>Department</label>
+            <select id="dept" name="deptId" class="form-control" required>
+                <option value="">-- Select Department --</option>
+                @foreach (var d in departments)
+                {
+                    <option value="@d.Id">@d.DeptName</option>
+                }
+            </select>
+        </div>
+
+        <!-- Program -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Program</label>
+            <select id="prog" name="programId" class="form-control" required>
+                <option value="">-- Select Program --</option>
+            </select>
+        </div>
+
+        <!-- Branch -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Branch</label>
+            <select id="branch" name="branchId" class="form-control" required>
+                <option value="">-- Select Branch --</option>
+            </select>
+        </div>
+
+        <!-- Year -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Year</label>
+            <select name="yearId" class="form-control" required>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+        </div>
+
+        <!-- Subject -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Subject</label>
+            <select id="sub" name="subjectId" class="form-control" required>
+                <option value="">-- Select Subject --</option>
+            </select>
+        </div>
+
+        <!-- Resource Type -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Resource Type</label>
+            <select name="type" class="form-control" required>
+                <option>Notes</option>
+                <option>Book</option>
+                <option>PYQ</option>
+                <option>Quantum</option>
+                <option>Assignment</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <button class="btn btn-success" style="margin-top:20px;">Search</button>
+
+    </form>
+</div>
+
+<!-- AJAX -->
+<script>
+    // Programs
+    $('#dept').change(function () {
+        var id = $(this).val();
+        $('#prog').empty().append('<option>Loading...</option>');
+        $.getJSON('/StudentResource/GetPrograms?deptId=' + id, function (data) {
+            $('#prog').empty().append('<option value="">-- Select Program --</option>');
+            $.each(data, function (i, item) {
+                $('#prog').append('<option value="' + item.id + '">' + item.programName + '</option>');
+            });
+        });
+    });
+
+    // Branches
+    $('#prog').change(function () {
+        var id = $(this).val();
+        $('#branch').empty().append('<option>Loading...</option>');
+        $.getJSON('/StudentResource/GetBranches?programId=' + id, function (data) {
+            $('#branch').empty().append('<option value="">-- Select Branch --</option>');
+            $.each(data, function (i, item) {
+                $('#branch').append('<option value="' + item.id + '">' + item.branchName + '</option>');
+            });
+        });
+    });
+
+    // Subjects
+    $('#branch').change(function () {
+        var id = $(this).val();
+        $('#sub').empty().append('<option>Loading...</option>');
+        $.getJSON('/StudentResource/GetSubjects?branchId=' + id, function (data) {
+            $('#sub').empty().append('<option value="">-- Select Subject --</option>');
+            $.each(data, function (i, item) {
+                $('#sub').append('<option value="' + item.id + '">' + item.subjectName + '</option>');
+            });
+        });
+    });
+</script>

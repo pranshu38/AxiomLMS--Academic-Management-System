@@ -1,0 +1,98 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <title>Select Year</title>
+
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            transition: 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 45px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-cover bg-center bg-fixed"
+      style="background-image:url('/img/PRAN.png')">
+
+    <div class="bg-black/50 min-h-screen w-full flex flex-col">
+
+        <!-- Page Header -->
+        <div class="text-center mt-16 mb-10">
+            <h1 class="text-4xl font-bold text-white drop-shadow-lg">Select Year</h1>
+            <p class="text-lg text-gray-300">
+                Branch: <span class="text-white font-semibold">@ViewBag.Branch.BranchName</span>
+            </p>
+        </div>
+
+        <!-- Year Cards Grid -->
+        <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 px-6 pb-16">
+
+            <!-- 1st Year -->
+            <a asp-action="Subject"
+               asp-route-branchId="@Model"
+               asp-route-yearId="1"
+               class="glass-card rounded-2xl p-8 text-center cursor-pointer">
+
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <i class="fa-solid fa-1 text-3xl text-blue-700"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">1st Year</h3>
+            </a>
+
+            <!-- 2nd Year -->
+            <a asp-action="Subject"
+               asp-route-branchId="@Model"
+               asp-route-yearId="2"
+               class="glass-card rounded-2xl p-8 text-center cursor-pointer">
+
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <i class="fa-solid fa-2 text-3xl text-indigo-700"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">2nd Year</h3>
+            </a>
+
+            <!-- 3rd Year -->
+            <a asp-action="Subject"
+               asp-route-branchId="@Model"
+               asp-route-yearId="3"
+               class="glass-card rounded-2xl p-8 text-center cursor-pointer">
+
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <i class="fa-solid fa-3 text-3xl text-green-700"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">3rd Year</h3>
+            </a>
+
+            <!-- 4th Year -->
+            <a asp-action="Subject"
+               asp-route-branchId="@Model"
+               asp-route-yearId="4"
+               class="glass-card rounded-2xl p-8 text-center cursor-pointer">
+
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <i class="fa-solid fa-4 text-3xl text-pink-700"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">4th Year</h3>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

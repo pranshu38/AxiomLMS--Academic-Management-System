@@ -1,0 +1,74 @@
+﻿@model IEnumerable<AxiomLMS.Models.Admin.ResourceMaster>
+
+@{
+    ViewData["Title"] = "Manage Resources";
+
+    var depts = ViewBag.Departments as List<AxiomLMS.Models.Admin.Department>;
+    var progs = ViewBag.Programs as List<AxiomLMS.Models.Admin.ProgramModel>;
+    var branches = ViewBag.Branches as List<AxiomLMS.Models.Admin.Branch>;
+    var subjects = ViewBag.Subjects as List<AxiomLMS.Models.Admin.Subject>;
+}
+
+<div class="container" style="margin-top:40px;">
+    <h2>Manage Resources</h2>
+
+    <a asp-controller="AdminResource" asp-action="Upload"
+       class="btn btn-primary" style="margin-top:10px;">
+        + Upload New Resource
+    </a>
+
+    <hr />
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Department</th>
+                <th>Program</th>
+                <th>Branch</th>
+                <th>Year</th>
+                <th>Subject</th>
+                <th>Type</th>
+                <th>File</th>
+                <th>Uploaded</th>
+                <th style="width:120px;">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var r in Model)
+            {
+                var dept = depts?.FirstOrDefault(d => d.Id == r.DepartmentId);
+                var prog = progs?.FirstOrDefault(p => p.Id == r.ProgramId);
+                var branch = branches?.FirstOrDefault(b => b.Id == r.BranchId);
+                var subject = subjects?.FirstOrDefault(s => s.Id == r.SubjectId);
+
+                <tr>
+                    <td>@r.ResourceId</td>
+                    <td>@dept?.DeptName</td>
+                    <td>@prog?.ProgramName</td>
+                    <td>@branch?.BranchName</td>
+                    <td>@r.YearId</td>
+                    <td>@subject?.SubjectName</td>
+                    <td>@r.ResourceType</td>
+
+                    <td>
+                        <a href="@r.FilePath" class="btn btn-info btn-sm" target="_blank">
+                            Download
+                        </a>
+                    </td>
+
+                    <td>@r.UploadedOn.ToString("dd-MMM-yyyy")</td>
+
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@r.ResourceId"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this resource?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

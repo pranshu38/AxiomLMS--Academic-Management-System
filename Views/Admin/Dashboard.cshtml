@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container" style="margin-top:40px;">
+
+    <h2>Welcome Admin!</h2>
+
+    <div class="row" style="margin-top:30px;">
+        <div class="col-md-3">
+            <div class="pretty-card text-center">
+                <h4>Total Books</h4>
+                <h1>@ViewBag.TotalBooks</h1>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="pretty-card text-center">
+                <h4>Total Authors</h4>
+                <h1>@ViewBag.TotalAuthors</h1>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="pretty-card text-center">
+                <h4>Categories</h4>
+                <h1>@ViewBag.TotalCategories</h1>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="pretty-card text-center">
+                <h4>Issued Books</h4>
+                <h1>@ViewBag.TotalIssued</h1>
+            </div>
+        </div>
+    </div>
+
+    <br />
+    <a href="/Admin/Logout" class="btn btn-danger">Logout</a>
+
+</div>

@@ -1,0 +1,138 @@
+﻿@model AxiomLMS.Models.Admin.ResourceMaster
+
+@{
+    ViewData["Title"] = "Upload Resource";
+    var departments = ViewBag.Departments as List<AxiomLMS.Models.Admin.Department>;
+    var programs = ViewBag.Programs as List<AxiomLMS.Models.Admin.ProgramModel>;
+    var branches = ViewBag.Branches as List<AxiomLMS.Models.Admin.Branch>;
+    var subjects = ViewBag.Subjects as List<AxiomLMS.Models.Admin.Subject>;
+}
+
+<div class="container" style="margin-top:40px;">
+    <h2>Upload New Resource</h2>
+    <hr />
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+
+        <!-- Department -->
+        <div class="form-group">
+            <label>Department</label>
+            <select id="dept" asp-for="DepartmentId" class="form-control">
+                <option value="">-- Select Department --</option>
+                @foreach (var d in departments)
+                {
+                    <option value="@d.Id">@d.DeptName</option>
+                }
+            </select>
+        </div>
+
+        <!-- Program -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Program</label>
+            <select id="prog" asp-for="ProgramId" class="form-control">
+                <option value="">-- Select Program --</option>
+            </select>
+        </div>
+
+        <!-- Branch -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Branch</label>
+            <select id="branch" asp-for="BranchId" class="form-control">
+                <option value="">-- Select Branch --</option>
+            </select>
+        </div>
+
+        <!-- Year -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Year</label>
+            <select asp-for="YearId" class="form-control">
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+        </div>
+
+        <!-- Subject -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Subject</label>
+            <select id="sub" asp-for="SubjectId" class="form-control">
+                <option value="">-- Select Subject --</option>
+            </select>
+        </div>
+
+        <!-- Resource Type -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Resource Type</label>
+            <select asp-for="ResourceType" class="form-control">
+                <option>Notes</option>
+                <option>Book</option>
+                <option>PYQ</option>
+                <option>Quantum</option>
+                <option>Assignment</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <!-- File Upload -->
+        <div class="form-group" style="margin-top:15px;">
+            <label>Select File</label>
+            <input type="file" name="file" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-success" style="margin-top:20px;">
+            Upload
+        </button>
+    </form>
+
+</div>
+
+<!-- AJAX for Cascading Dropdowns -->
+<script>
+    // Load Programs when Department changes
+    $('#dept').change(function () {
+        var deptId = $(this).val();
+
+        $('#prog').empty().append('<option>Loading...</option>');
+
+        $.getJSON('/AdminResource/GetPrograms?deptId=' + deptId, function (data) {
+            $('#prog').empty().append('<option value="">-- Select Program --</option>');
+            $.each(data, function (i, item) {
+                $('#prog').append('<option value="' + item.id + '">' + item.programName + '</option>');
+            });
+        });
+    });
+
+    // Load Branches when Program changes
+    $('#prog').change(function () {
+        var progId = $(this).val();
+
+        $('#branch').empty().append('<option>Loading...</option>');
+
+        $.getJSON('/AdminResource/GetBranches?programId=' + progId, function (data) {
+            $('#branch').empty().append('<option value="">-- Select Branch --</option>');
+            $.each(data, function (i, item) {
+                $('#branch').append('<option value="' + item.id + '">' + item.branchName + '</option>');
+            });
+        });
+    });
+
+    // Load Subjects when Branch changes
+    $('#branch').change(function () {
+        var branchId = $(this).val();
+
+        $('#sub').empty().append('<option>Loading...</option>');
+
+        $.getJSON('/AdminResource/GetSubjects?branchId=' + branchId, function (data) {
+            $('#sub').empty().append('<option value="">-- Select Subject --</option>');
+            $.each(data, function (i, item) {
+                $('#sub').append('<option value="' + item.id + '">' + item.subjectName + '</option>');
+            });
+        });
+    });
+</script>

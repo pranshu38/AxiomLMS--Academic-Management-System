@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Class Management Dashboard";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<div class="container" style="margin-top:40px;">
+
+    <h3 class="text-uppercase" style="font-weight:700; color:#333;">
+        📚 CLASS MANAGEMENT DASHBOARD
+    </h3>
+    <p>Manage academic structure, subjects & resources</p>
+    <hr />
+
+    <style>
+        .dash-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 28px 15px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            transition: 0.25s ease;
+            cursor: pointer;
+        }
+
+            .dash-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+            }
+
+        .dash-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .dash-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .dash-btn {
+            margin-top: 10px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 15px;
+        }
+    </style>
+
+
+    <!-- GRID ROW -->
+    <div class="row" style="margin-top:30px;">
+
+        <!-- Departments -->
+        <div class="col-md-3 col-sm-6" style="margin-bottom:25px;">
+            <a asp-controller="Admin" asp-action="ManageDepartments" class="dash-card" style="display:block;">
+                <i class="fa-solid fa-building-columns dash-icon" style="color:#1d4ed8;"></i>
+                <div class="dash-title">Manage Departments</div>
+                <div>@ViewBag.TotalDept Departments</div>
+            </a>
+        </div>
+
+        <!-- Programs -->
+        <div class="col-md-3 col-sm-6" style="margin-bottom:25px;">
+            <a asp-controller="Admin" asp-action="ManagePrograms" class="dash-card" style="display:block;">
+                <i class="fa-solid fa-graduation-cap dash-icon" style="color:#059669;"></i>
+                <div class="dash-title">Manage Programs</div>
+                <div>@ViewBag.TotalPrograms Programs</div>
+            </a>
+        </div>
+
+        <!-- Branches -->
+        <div class="col-md-3 col-sm-6" style="margin-bottom:25px;">
+            <a asp-controller="Admin" asp-action="ManageBranches" class="dash-card" style="display:block;">
+                <i class="fa-solid fa-gears dash-icon" style="color:#a855f7;"></i>
+                <div class="dash-title">Manage Branches</div>
+                <div>@ViewBag.TotalBranches Branches</div>
+            </a>
+        </div>
+
+        <!-- Subjects -->
+        <div class="col-md-3 col-sm-6" style="margin-bottom:25px;">
+            <a asp-controller="Admin" asp-action="ManageSubjects" class="dash-card" style="display:block;">
+                <i class="fa-solid fa-pen-to-square dash-icon" style="color:#d97706;"></i>
+                <div class="dash-title">Manage Subjects</div>
+                <div>@ViewBag.TotalSubjects Subjects</div>
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- Resources Section -->
+    <div class="row" style="margin-top:20px;">
+        <div class="col-md-4 col-sm-6" style="margin-bottom:25px;">
+            <a asp-controller="Admin" asp-action="ManageResources" class="dash-card" style="display:block;">
+                <i class="fa-solid fa-folder-open dash-icon" style="color:#dc2626;"></i>
+                <div class="dash-title">Upload Resources</div>
+                <div>Notes, Books & Papers</div>
+            </a>
+        </div>
+    </div>
+
+</div>

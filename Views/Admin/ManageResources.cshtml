@@ -1,0 +1,109 @@
+﻿@model IEnumerable<AxiomLMS.Models.Admin.ResourceFile>
+
+@{
+    ViewData["Title"] = "Manage Resources";
+
+    // Convert ViewBag.Subjects dynamic → strongly typed list
+    var subjects = ViewBag.Subjects as List<AxiomLMS.Models.Admin.Subject>;
+}
+
+<style>
+    .admin-container {
+        margin-top: 40px;
+    }
+
+    .admin-title {
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .card-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    th {
+        background: #f7f7f7 !important;
+        font-weight: 600 !important;
+    }
+
+    .btn-add {
+        background: #007bff;
+        color: #fff;
+    }
+
+    .btn-download {
+        background: #17a2b8;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+</style>
+
+
+<div class="container admin-container">
+
+    <div class="admin-title">MANAGE RESOURCES</div>
+
+    <a asp-action="AddResource" class="btn btn-add" style="margin-bottom:20px;">
+        + Upload New Resource
+    </a>
+
+    <div class="card-box">
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th style="width:60px;">ID</th>
+                    <th>File Name</th>
+                    <th>Subject</th>
+                    <th style="width:130px;">Uploaded On</th>
+                    <th style="width:120px;">Download</th>
+                    <th style="width:120px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    var subject = subjects?.FirstOrDefault(s => s.Id == r.SubjectId);
+
+                    <tr>
+                        <td>@r.Id</td>
+
+                        <td>@r.FileName</td>
+
+                        <td>@(subject == null ? "Unknown" : subject.SubjectName)</td>
+
+                        <td>@r.UploadDate.ToString("dd-MMM-yyyy")</td>
+
+                        <td>
+                            <a href="@r.FileUrl" target="_blank" class="btn btn-info btn-sm btn-download">
+                                Download
+                            </a>
+                        </td>
+
+                        <td>
+                            <a asp-action="DeleteResource"
+                               asp-route-id="@r.Id"
+                               onclick="return confirm('Delete this file?');"
+                               class="btn btn-danger btn-sm btn-delete">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

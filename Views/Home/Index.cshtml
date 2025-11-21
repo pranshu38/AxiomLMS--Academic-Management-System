@@ -1,0 +1,214 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Axiom AMS - Modern Academics Portal</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-green: #22c55e;
+            --primary-yellow: #f59e0b;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color-dark: #1f2937;
+            --text-color-light: #4b5563;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Container */
+        .dynamic-bg-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .dynamic-bg-item {
+            position: absolute;
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.08;
+            filter: grayscale(100%);
+            transition: transform 6s ease-in-out, opacity 3s ease-in-out;
+        }
+
+        /* Header */
+        .header-nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+            .header-nav a:hover {
+                color: var(--primary-blue);
+            }
+
+        /* Card Styling */
+        .card-wrapper {
+            perspective: 1000px;
+        }
+
+        .action-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform .3s ease-in-out, box-shadow .3s ease-in-out;
+        }
+
+            .action-card:hover {
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            }
+
+        .card-button {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: .2s ease-in-out;
+        }
+
+            .card-button:hover {
+                transform: translateY(-2px);
+            }
+
+        .blue {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .green {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .yellow {
+            background-color: var(--primary-yellow);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="dynamic-bg-container">
+        <div class="dynamic-bg-item"
+             style="top:10%; left:-5%; width:150px; height:150px;
+                    background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Open_book_01.svg/1200px-Open_book_01.svg.png');">
+        </div>
+
+        <div class="dynamic-bg-item"
+             style="top:60%; right:-10%; width:200px; height:200px;
+                    background-image:url('https://cdn-icons-png.flaticon.com/512/2232/2232688.png');">
+        </div>
+
+        <div class="dynamic-bg-item"
+             style="bottom:-5%; left:20%; width:180px; height:180px;
+                    background-image:url('https://www.svgrepo.com/show/305596/library-book.svg');">
+        </div>
+
+        <div class="dynamic-bg-item"
+             style="top:30%; right:15%; width:220px; height:220px;
+                    background-image:url('https://www.svgrepo.com/show/28551/books.svg');">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-nav py-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <div class="text-2xl font-extrabold text-gray-800 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mr-2" fill="none" stroke="currentColor">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V5H6.5A2.5 2.5 0 0 0 4 7.5V19.5z" />
+                    <path d="M14 5v14" />
+                    <path d="M10 5v14" />
+                </svg>
+                Axiom <span class="text-blue-600 ml-1">LMS</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-16 px-4 flex flex-col items-center justify-center">
+
+        <section class="text-center mb-16 max-w-4xl">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6">
+                Welcome to the <span class="text-blue-600">Modern Academics</span> System
+            </h1>
+            <p class="text-lg text-gray-600">
+                Access, download, and manage academic resources effortlessly.
+            </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
+
+            <!-- Student Login -->
+            <div class="card-wrapper flex justify-center">
+                <div class="action-card p-8 rounded-2xl text-center max-w-xs">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Student Portal</h3>
+                    <p class="text-gray-600 mb-6">View issued books and download resources.</p>
+                    <a href="/Account/Login" class="card-button blue block text-center">Login</a>
+                </div>
+            </div>
+
+            <!-- New User -->
+            <div class="card-wrapper flex justify-center">
+                <div class="action-card p-8 rounded-2xl text-center max-w-xs">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">New User?</h3>
+                    <p class="text-gray-600 mb-6">Register now for access to the library catalog.</p>
+                    <a href="/Account/Register" class="card-button green block text-center">Register</a>
+                </div>
+            </div>
+
+            <!-- Admin Login -->
+            <div class="card-wrapper flex justify-center">
+                <div class="action-card p-8 rounded-2xl text-center max-w-xs">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Admin Dashboard</h3>
+                    <p class="text-gray-600 mb-6">Manage books, users, and system settings.</p>
+                    <a href="/Admin/Login" class="card-button yellow block text-center">Admin Login</a>
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer class="mt-20 text-center text-gray-500 text-sm">
+            &copy; 2025 Axiom LMS — All Rights Reserved
+        </footer>
+    </main>
+
+    <!-- Floating effect JS -->
+    <script>
+        function randomFloat(item) {
+            const x = Math.random() * 40 - 20;
+            const y = Math.random() * 40 - 20;
+
+            item.style.transform = `translate(${x}px, ${y}px) scale(1)`;
+            item.style.opacity = 0.04 + Math.random() * 0.04;
+        }
+
+        document.querySelectorAll('.dynamic-bg-item').forEach(item => {
+            setInterval(() => randomFloat(item), 4000);
+        });
+    </script>
+
+</body>
+</html>

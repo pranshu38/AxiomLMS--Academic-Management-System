@@ -1,0 +1,138 @@
+﻿@model IEnumerable<AxiomLMS.Models.Admin.Department>
+@{
+    ViewData["Title"] = "Manage Departments";
+}
+
+<style>
+    .admin-container {
+        margin-top: 40px;
+    }
+
+    .admin-title {
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .card-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .input-box {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        height: 40px;
+    }
+
+    table {
+        background: white;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    th {
+        background: #f7f7f7;
+        font-weight: 600;
+    }
+
+    .btn-add {
+        background: #007bff;
+        color: white;
+        width: 100%;
+    }
+
+    .btn-edit {
+        background: #0275d8;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #d9534f;
+        color: white;
+    }
+
+        .btn-edit:hover, .btn-delete:hover {
+            opacity: 0.9;
+        }
+</style>
+
+
+<div class="container admin-container">
+
+    <div class="admin-title">MANAGE DEPARTMENTS</div>
+
+    <div class="row">
+
+        <!-- LEFT SIDE - ADD NEW DEPARTMENT -->
+        <div class="col-md-5">
+            <div class="card-box">
+
+                <div class="section-title">Add New Department</div>
+
+                <form method="post" asp-action="AddDepartment">
+
+                    <div class="input-box">
+                        <label>Department Name</label>
+                        <input type="text" name="DeptName" class="form-control"
+                               placeholder="e.g. Engineering" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-add">Add</button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE - LIST OF DEPARTMENTS -->
+        <div class="col-md-7">
+            <div class="card-box">
+
+                <div class="section-title">Currently Listed Departments</div>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>Department Name</th>
+                            <th style="width: 140px;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var d in Model)
+                        {
+                            <tr>
+                                <td>@d.Id</td>
+                                <td>@d.DeptName</td>
+                                <td>
+                                    <a asp-action="EditDepartment" asp-route-id="@d.Id"
+                                       class="btn btn-edit btn-sm">Edit</a>
+
+                                    <a asp-action="DeleteDepartment" asp-route-id="@d.Id"
+                                       class="btn btn-delete btn-sm"
+                                       onclick="return confirm('Delete this department?');">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

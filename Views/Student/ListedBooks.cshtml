@@ -1,0 +1,56 @@
+﻿@model List<AxiomLMS.Models.Book>
+
+@{
+    ViewData["Title"] = "Listed Books";
+}
+
+<div class="container fade-in" style="margin-top:40px;">
+    <h2>Available Books</h2>
+    <p class="text-muted">Browse through all books listed in the library.</p>
+    <hr />
+
+    <div class="row" style="margin-top:25px;">
+
+        @foreach (var book in Model)
+        {
+            <div class="col-md-3" style="margin-bottom:25px;">
+                <div class="card shadow-sm" style="border-radius:10px;">
+
+                    <!-- Book Image -->
+                    <img src="~/uploads/books/@book.BookImage"
+                         class="card-img-top"
+                         style="height:180px; object-fit:cover; border-radius:10px 10px 0 0;" />
+
+                    <div class="card-body">
+
+                        <!-- Book Name -->
+                        <h4 style="font-size:18px; font-weight:600;">
+                            @book.BookName
+                        </h4>
+
+                        <!-- Author -->
+                        <p style="margin:0; color:#555;">
+                            Author:
+                            <b>
+                                var author = ViewBag.Authors.FirstOrDefault(a => a.Id == book.AuthorId);
+
+                            </b>
+                        </p>
+
+                        <!-- ISBN -->
+                        <p style="margin:0; color:#777;">
+                            ISBN: @book.ISBNNumber
+                        </p>
+
+                        <!-- Quantity (no IsIssued used) -->
+                        <p style="margin-top:10px;">
+                            <b>Available:</b> @book.BookQty
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
